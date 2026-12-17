@@ -1,0 +1,323 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+\jdCategory{FLAG ALGEBRAS, LOCAL CLEBSCH, LOV\'ASZ-THETA SDP, RAMANUJAN 2-LIFTS \& $\tau$-CHEEGER}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdRunningTitle{FlagSpecCert: Proof-Carrying Flag Algebras, Lov\'asz-Theta \& Spectral Graph Bounds}
+\jdRepo{https://github.com/inSeas0n/flagspeccert-frontier}{github.com/inSeas0n/flagspeccert-frontier}
+\jdDoi{}{}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{188 Pure-Init Thms $\cdot$ 5/5 Kernels $\cdot$ 10/10 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{46/46 3-Way Parity $\cdot$ 40/40 Z3 $\cdot$ 0 B GPU}
+\jdTitle{FlagSpecCert: Proof-Carrying Flag Algebras, Local Clebsch Tightness, Exact-Rational Lov\'asz-Theta Dual SDPs, Bilu--Linial Ramanujan 2-Lift Towers, and Second-Gap $\tau$-Cheeger Bounds}
+
+\jdSummary{Extremal combinatorics and spectral graph theory increasingly rely on numerical semidefinite programs (SDPs), algebraic $2$-lift searches, and normalized-Laplacian sweeps whose floating-point outputs fail silently across five algebraic seams: omitted Razborov chain-rule flags or negative Cauchy--Schwarz pivots (\texttt{BUG1a}/\texttt{BUG1b}); forged local pentagon ceilings below the Clebsch barrier or unguarded triangles (\texttt{BUG2a}/\texttt{BUG2b}); dropped non-edge dual constraints or near-PSD floating-point mirages ($\lambda_{\min} = -10^{-9}$, \texttt{BUG3a}/\texttt{BUG3b}); switching-gauge-equivalent trivial $2$-lifts such as flipping two disjoint edges of $K_4$ or Garland link gaps $\gamma \ge 1/2$ (\texttt{BUG4a}/\texttt{BUG4b}); and reporting one-sided $1{-}\lambda_2$ on bipartite graphs or omitting the $-\operatorname{vol}(S)/\operatorname{vol}(\overline{S})$ orthogonalization term in cut-Rayleigh bounds (\texttt{BUG5a}/\texttt{BUG5b}). Here we present \textbf{FlagSpecCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU), zero-float-TCB proof-carrying certifier unifying all five formal pillars (\texttt{FS1}--\texttt{FS5}) over a single exact-rational $LDL^\top$ positive-semidefinite kernel. Across \textbf{11} positive Pure-\texttt{Init} Lean~4.37.0 files (\texttt{0} Mathlib, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$), \textbf{188 positive theorems} (\textbf{157} public, \textbf{91} audited in \texttt{VerifyAxioms.lean}, \textbf{29} pinned in \texttt{Challenge.lean}) pass \textbf{5/5} independent Palomar and paranoid proof kernels alongside \textbf{10/10} failing negative controls (\texttt{rc=1}), an isolated \texttt{T2-HN1} axiom-pollution rejection, and \textbf{40/40} exact-rational \texttt{Z3} checks (\texttt{0} \texttt{unknown}). Executable \texttt{EmitGoldenVectors.lean} locks \textbf{46/46} (\textbf{100.0\%}) bit-exact \textbf{3-way semantic-fidelity parity} across Lean, Python/\texttt{Z3}, and the live operational oracle. Untrusted \texttt{Clarabel} float64 discovery paired with bounded-denominator rationalization and exact-$\mathbb{Q}$ $LDL^\top$ verification certifies \textbf{8/8} Lov\'asz-Theta instances up to $G(32,1/2)$ on attempt~1 (\texttt{201.9~ms} exact check vs.\ \texttt{1,361~ms} discovery), certifies $K_4$/Petersen/$K_6$ Ramanujan $2$-lift towers, Hilbert-modular mod-$2^n$ residues, and Garland links, performs strictly read-only Channel-1 audits of \texttt{qldpc-frontier} (\texttt{BB72}/\texttt{BB144}), \texttt{dred-egglog}, and \texttt{spherical-codes-records} (\texttt{0} external writes), and blocks \textbf{12/12} adversarial red-team attacks fail-closed (\texttt{0} FN / \texttt{0} FP).}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_flagspeccert_hybrid.pdf}
+\jdcaptiontwo{FlagSpecCert five-pillar exact-$\mathbb{Q}$ architecture, Clarabel-to-exact-$\mathbb{Q}$ Lov\'asz-Theta certification, and verification latency.}{\textbf{a}, Unified strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture coupling Razborov flag algebras (\texttt{FS1}), degree-normalized Clebsch local flag densities (\texttt{FS2}), exact-$\mathbb{Q}$ Lov\'asz-Theta dual SDPs (\texttt{FS3}), Bilu--Linial Ramanujan $2$-lift towers and Garland simplicial links (\texttt{FS4}), and second-gap $\tau$-Cheeger bounds (\texttt{FS5}), verified across \textbf{188} Pure-\texttt{Init} Lean~4.37.0 theorems (\textbf{5/5} kernels, \textbf{10/10} neg), \textbf{40/40} \texttt{Z3} checks, \textbf{46/46} 3-way golden parity, and \textbf{12/12} red-team gates. \textbf{b}, Suite~B hybrid \texttt{Clarabel} float64 discovery followed by exact-$\mathbb{Q}$ $LDL^\top$ dual certification across $C_5$, Petersen, Paley($13$), Clebsch, and $G(32,1/2)$ (all \textbf{8/8} graphs verified on attempt~1 with zero float TCB, yielding certified integer independence ceilings $\alpha(G) \le \lfloor\lambda_{\mathbb{Q}}\rfloor$). \textbf{c}, Exact-$\mathbb{Q}$ $LDL^\top$ verification time versus untrusted \texttt{Clarabel} float64 discovery time ($\log_{10}(\mathrm{ms}+1)$, \texttt{0~B} GPU): exact rational certification runs \textbf{6.7$\times$} faster than \texttt{Clarabel} on $G(32,1/2)$ (\texttt{201.9~ms} vs.\ \texttt{1,361~ms}) and \textbf{3.8--9.7~ms} on Clebsch and Paley($17$).}
+\label{fig:hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Five Coupled Algebraic Seams}
+\label{sec:intro}
+% ============================================================================
+
+Extremal graph theory and spectral expander design depend on five closely linked algebraic certification frameworks: Razborov's flag algebras~\cite{razborov2007flag,jeong2026flaglean}, degree-normalized local flag algebras~\cite{davey2026localflag}, Lov\'asz-Theta dual SDPs~\cite{lovasz1979shannon,potechin2026lovasz}, Bilu--Linial Ramanujan $2$-lifts and simplicial link expansion~\cite{bilu2006lifts,oppenheim2018local,kharlampovich2026ramanujan,dalal2026complexes}, and second-gap $\tau$-Cheeger inequalities for the normalized Laplacian~\cite{beers2026cheeger}. When numerical SDP solvers or heuristic graph searchers emit uncertified floating-point witnesses, soundness breaks sharply across five recurring failure classes:
+
+\begin{enumerate}
+  \item \textbf{\texttt{BUG1a}/\texttt{BUG1b} (Dropped Chain-Rule Flags \& Negative Cauchy--Schwarz Pivots):} Over triangle-free 3-vertex flags $(F_0,F_1,F_2)$, omitting the Cauchy--Schwarz PSD inequality $\llbracket(e_1-e_0)^2\rrbracket \ge 0$ admits $p_0{=}1/8, p_2{=}7/8 \Rightarrow p(K_2)=7/12 > 1/2$ (\texttt{BUG1a}), while smuggling a single negative diagonal pivot $d_i < 0$ inside $Q_\sigma = L_\sigma D_\sigma L_\sigma^\top$ invalidates $\llbracket f^\top Q_\sigma f \rrbracket \ge 0$ (\texttt{BUG1b}).
+  \item \textbf{\texttt{BUG2a}/\texttt{BUG2b} (Forged Local Ceilings \& Unguarded Triangles):} The 16-vertex 5-regular triangle-free Clebsch graph $\mathrm{Cl}$ achieves $P(\mathrm{Cl})/(|\mathrm{Cl}|\Delta^4) = 192/(16\cdot 5^4) = 12/625$, refuting any forged universal ceiling $c < 12/625$ such as $1/60$ (\texttt{BUG2a}); dropping the triangle-free guard admits dense cliques ($K_5, K_7$) outside the theorem's hypothesis (\texttt{BUG2b}).
+  \item \textbf{\texttt{BUG3a}/\texttt{BUG3b} (Dropped Non-Edge Dual Entries \& Near-PSD Float Mirages):} In the dual Lov\'asz-Theta SDP $\min\{\lambda : \lambda I_n - M_G \succeq 0\}$ with $M_G[i,j]=1$ on the diagonal and every non-edge, zeroing one non-edge $M_{C_5}[0,2]=0$ fakes $\lambda=9/5 < \alpha(C_5)=2$ (\texttt{BUG3a}); interior-point float64 matrices with $\lambda_{\min} = -10^{-9}$ or asymmetry $M \ne M^\top$ fail exact PSD soundness (\texttt{BUG3b}).
+  \item \textbf{\texttt{BUG4a}/\texttt{BUG4b} (Switching-Gauge $2$-Lift Traps \& Garland $\gamma \ge 1/2$):} Flipping two disjoint edges of $K_4$ is switching-equivalent via $D=\mathrm{diag}(1,1,-1,-1)$ to $-A_{K_4}$, yielding new eigenvalue $-3$ ($9 > 8 = 4(d{-}1)$) refuted at $y=(-3,-1,8/3,3)$ (\texttt{BUG4a}); claiming Garland/Oppenheim trickle-down for link expansion $\gamma \ge 1/2$ or on non-colorable complexes violates $(1{-}\gamma)\lambda_2(X^{(1)}) \le \gamma$ (\texttt{BUG4b}).
+  \item \textbf{\texttt{BUG5a}/\texttt{BUG5b} (Bipartite $\tau$ Collapse \& Dropped Cut Orthogonalization):} For normalized Laplacian eigenvalues $0=\lambda_1 \le \dots \le \lambda_n \le 2$, reporting one-sided $1{-}\lambda_2$ on bipartite graphs underestimates the true two-sided gap $\tau = \max\{1{-}\lambda_2, \lambda_n{-}1\} = 1$ (\texttt{BUG5a}), whereas omitting $-\operatorname{vol}(S)/\operatorname{vol}(\overline{S})$ in Theorem~1 of~\cite{beers2026cheeger} inflates the $C_4$ cut-Rayleigh lower bound from $1$ to $2 > \tau^2$ (\texttt{BUG5b}).
+\end{enumerate}
+
+\textbf{FlagSpecCert} (\texttt{v1.0.0}) lifts all five pillars into one shared exact-$\mathbb{Q}/\mathbb{Z}$ intermediate representation (\texttt{FlagSpecIR}) and exact rational $LDL^\top$ PSD checker, separating untrusted numerical discovery (\texttt{Clarabel}~\cite{goulart2024clarabel}, random signing search, eigenvector cut sweeps) from a zero-float trusted computing base proved constructively in Pure-\texttt{Init} Lean~4.37.0~\cite{demoura2021lean4} and locked against translation drift~\cite{bastounis2026translation} via 3-way golden parity and \texttt{Z3}~\cite{demoura2008z3}.
+
+% ============================================================================
+\section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
+\label{sec:lean}
+% ============================================================================
+
+All 11 positive Lean files in \texttt{lean/} compile strictly against Lean~4.37.0 \texttt{Init} with \texttt{0} Mathlib imports, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{Lean.ofReduceBool}, \texttt{0} \texttt{Lean.trustCompiler}, \texttt{0} \texttt{bv\_decide}, and \texttt{0} \texttt{grind}. Table~\ref{tab:lean_tower} summarizes the seven core modules audited by \texttt{VerifyAxioms.lean} and \texttt{Challenge.lean}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.11}
+\caption{Pure-\texttt{Init} Lean~4.37.0 Seven-Module Formalization Tower (\texttt{lean/VerifyAxioms.lean}, \texttt{lean/Challenge.lean}, \texttt{formalization.yaml}). All \texttt{29/29} headline theorems in \texttt{Challenge.lean} (\texttt{6} zero-axiom, \texttt{13} \texttt{[propext]}, \texttt{1} \texttt{[Quot.sound]}, \texttt{9} \texttt{[propext, Quot.sound]}; \texttt{0} \texttt{Classical.choice}) replay cleanly across \textbf{5/5} independent kernels.}
+\label{tab:lean_tower}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\jdheadrow
+\textbf{Module (\texttt{lean/FlagSpecCert/})} & \textbf{Pillar} & \textbf{Thms (Pub)} & \textbf{Key Constructive Theorems \& Refuted Bug Witnesses} \\
+\midrule
+\texttt{RatQ.lean} & Kernel & 72 (70) & Exact reduced \texttt{RatQ}, \texttt{finSum}, \texttt{sq\_nonneg}, general exact $n{\times}n$ \texttt{ldlt\_psd\_quad\_nonneg} \\
+\texttt{FlagAlgebra.lean} & \texttt{FS1} & 25 (21) & Mantel chain rule \& CS-PSD ($1/2{-}p(K_2)$), Erd\H{o}s $C_5$ $24/625$ PSD checker, \texttt{BUG1a}/\texttt{BUG1b} \\
+\texttt{LocalFlag.lean} & \texttt{FS2} & 18 (18) & \texttt{Fin 16} Clebsch $5$-reg, $K_3$-free, $P(\mathrm{Cl})=192$, $\forall k{\ge}1$ $12/625 \le 1/40$, \texttt{BUG2a}/\texttt{BUG2b} \\
+\texttt{LovaszTheta.lean} & \texttt{FS3} & 14 (13) & Dual feasibility + $LDL^\top \Rightarrow \alpha(G)\le\lambda$, weak duality, $C_5$ ($a{=}-3/8, \lambda{=}9/4$), \texttt{BUG3a}/\texttt{BUG3b} \\
+\texttt{RamanujanLift.lean} & \texttt{FS4} & 21 (12) & Bilu--Linial $H_2$ conjugation, $4(d{-}1)I{-}A_s^2 = LDL^\top$, gauge invariance, $K_4$ 1- vs 2-edge, Garland \\
+\texttt{CheegerTau.lean} & \texttt{FS5} & 34 (19) & Prop.~1 ($\lambda_n{>}1$, $\tau=\max(1{-}\lambda_2,\lambda_n{-}1)$), bipartite $\tau{=}1$, cleared-denom Thm.~1, $C_4{=}1$, pipeline gate \\
+\texttt{GoldenVectors.lean} & Parity & 4 (4) & Canonical JSON serializer + non-vacuity inhabitation witnesses across \texttt{FS1}--\texttt{FS5} \\
+\midrule
+\textbf{Total Audited Tower} & \textbf{\texttt{FS1}--\texttt{FS5}} & \textbf{188 (157)} & \textbf{91 \texttt{VerifyAxioms}} $\cdot$ \textbf{29 \texttt{Challenge}} $\cdot$ \textbf{10/10 neg (\texttt{rc=1})} $\cdot$ \textbf{5/5 Palomar kernels} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Core Formal Theorems Across \texttt{FS1}--\texttt{FS5}}
+
+\paragraph{Exact Rational $LDL^\top$ Kernel (\texttt{RatQ.lean}).}
+Every PSD proof across \texttt{FS1}, \texttt{FS3}, and \texttt{FS4} reduces to a single constructive theorem, \texttt{ldlt\_\allowbreak psd\_\allowbreak quad\_\allowbreak nonneg}: given reduced rational matrices $M, L \in \mathbb{Q}^{n \times n}$ and diagonal $D \in \mathbb{Q}^n$ satisfying $M = L D L^\top$ and $\forall i,\, D_i \ge 0$, every $x \in \mathbb{Q}^n$ satisfies
+\begin{equation}
+  x^\top M x \;=\; \sum_{k=0}^{n-1} D_k \Bigl(\sum_{i=0}^{n-1} L_{i,k}\, x_i\Bigr)^{\!2} \;\ge\; 0.
+\end{equation}
+Because \texttt{RatQ} stores canonical reduced fractions with positive denominators and decides equality via normalized integer arithmetic, every downstream certificate compiles with zero floating-point trust.
+
+\paragraph{\texttt{FS1}--\texttt{FS2}: Flag Algebras \& Clebsch Local Densities.}
+\texttt{FlagAlgebra.\allowbreak lean} proves the exact Razborov Mantel identity $1/2 - p(K_2) = \frac{1}{2}\llbracket(e_1{-}e_0)^2\rrbracket + \frac{1}{3}p(F_1)$ (\texttt{mantel\_\allowbreak cs\_\allowbreak psd\_\allowbreak bound}) and verifies the rational flag-PSD checker certifying $\pi(C_5; K_3) \le 24/625$ (\texttt{erdos\_\allowbreak pentagon\_\allowbreak bound\_\allowbreak certified}), alongside constructive refutations of \texttt{BUG1a}/\texttt{BUG1b}. \texttt{LocalFlag.\allowbreak lean} defines the Cayley Clebsch graph $\mathrm{Cl} = \mathrm{Cay}(\mathbb{F}_2^4, \{e_1,e_2,e_3,e_4,\mathbf{1}\})$ directly on \texttt{Fin 16}, proving $5$-regularity, triangle-freeness (\texttt{clebsch\_\allowbreak triangle\_\allowbreak free}), exact pentagon count $P(\mathrm{Cl})=192$ (\texttt{clebsch\_\allowbreak pentagon\_\allowbreak count\_\allowbreak eq}), and parametric $k$-blowup invariance ($\forall k \ge 1$):
+\begin{equation}
+  \frac{P(\mathrm{Cl}[k])}{|\mathrm{Cl}[k]|\,\Delta(\mathrm{Cl}[k])^4}
+  = \frac{192\,k^5}{16k(5k)^4}
+  = \frac{12}{625} \le \frac{2073}{10^5} < \frac{1}{40}.
+\end{equation}
+
+\paragraph{\texttt{FS3}: Exact-$\mathbb{Q}$ Lov\'asz-Theta Dual SDP Soundness.}
+\texttt{LovaszTheta.\allowbreak lean} proves \texttt{dual\_\allowbreak lovasz\_\allowbreak certifies\_\allowbreak indep\_\allowbreak bound} and \texttt{dual\_\allowbreak lovasz\_\allowbreak certifies\_\allowbreak nat\_\allowbreak floor}: if $M_G^\top = M_G$, $M_G[i,j]=1$ for $i=j$ or $\{i,j\}\notin E(G)$, and $\lambda I_n - M_G = L D L^\top$ ($D \ge 0$), then for every independent set $S \subseteq [n]$, $\mathbf{1}_S^\top M_G \mathbf{1}_S = |S|^2$ and $\lambda|S| - |S|^2 \ge 0$, certifying $|S| \le \lfloor\lambda\rfloor$. Instantiating $C_5$ with edge weight $a = -3/8$ and $\lambda = 9/4$ proves $\alpha(C_5) \le 2$ constructively, while \texttt{bug3a\_\allowbreak dropped\_\allowbreak nonedge\_\allowbreak rejected} blocks the forged $\lambda=9/5$ certificate.
+
+\paragraph{\texttt{FS4}: Bilu--Linial $2$-Lifts \& Garland Simplicial Links.}
+\texttt{RamanujanLift.\allowbreak lean} proves exact Hadamard $H_2$-conjugation $(H_2\otimes I_n)^\top A(\hat{G}_s)(H_2\otimes I_n) = A_G \oplus A_s$ (\texttt{bilu\_\allowbreak linial\_\allowbreak h2\_\allowbreak conjugation}), switching-gauge invariance $A_{D s D} = D A_s D$, and exact zero-eigensolver Ramanujan certification:
+\begin{equation}
+\begin{aligned}
+  &4(d{-}1)I_n - A_s^2 = L D L^\top \;(D \ge 0) \\
+  &\quad\Longrightarrow\; \forall v \in \mathbb{Q}^n,\; \|A_s v\|_2^2 \le 4(d{-}1)\|v\|_2^2.
+\end{aligned}
+\end{equation}
+On $K_4$ ($d=3$), flipping one edge satisfies $8I_4 - A_s^2 \succeq 0$ (\texttt{k4\_\allowbreak one\_\allowbreak edge\_\allowbreak lift\_\allowbreak ramanujan}), whereas flipping two disjoint edges is constructively refuted at $y = (-3,-1,8/3,3)$ with quadratic form $-37/9 < 0$ (\texttt{bug4a\_\allowbreak k4\_\allowbreak two\_\allowbreak edge\_\allowbreak trap\_\allowbreak refuted}). Cleared-denominator Garland/Oppenheim trickle-down proves $(1{-}\gamma)\lambda_2(X^{(1)}) \le \gamma$ for $0 \le \gamma < 1/2$ and refutes $\gamma = 3/5$.
+
+\paragraph{\texttt{FS5}: Second-Gap $\tau$-Cheeger \& Compositional Gate.}
+\texttt{CheegerTau.\allowbreak lean} proves Proposition~1 of~\cite{beers2026cheeger} ($\lambda_n > 1$ and $\tau = \max\{1{-}\lambda_2, \lambda_n{-}1\}$), unconditional bipartite $\tau = 1$, and cleared-denominator Theorem~1 cut-Rayleigh bounds:
+\begin{equation}
+  \tau^2 \;\ge\; \frac{\operatorname{vol} V}{\operatorname{vol}\overline{S}}\!\left(\frac{1}{\operatorname{vol} S}\sum_{w \in V}\frac{e(w,S)^2}{\deg w}\right) - \frac{\operatorname{vol} S}{\operatorname{vol}\overline{S}},
+\end{equation}
+achieving exact sharpness $= 1$ on $C_4$ with $S=\{0,2\}$, and composes all five pillars inside \texttt{verifyFlagSpecPipeline}.
+
+\paragraph{Five-Kernel Palomar, 10/10 Negative Controls \& \texttt{T2-HN1}.}
+All \texttt{29/29} headline theorems in \texttt{lean/Challenge.lean} are locked by exact \texttt{\#guard\_msgs} axiom pins and \texttt{comparator.json} (\texttt{comparator\_\allowbreak hash} = \texttt{3034f406\allowbreak 46a8b33b\allowbreak b7b5ba02\allowbreak aad6f4f4\allowbreak 60127ffd\allowbreak c840b0a3\allowbreak 4a06d73a\allowbreak 3abe5300}) and pass \textbf{5/5} independent kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-kernel-challenge}, \texttt{leanchecker-paranoid}, \texttt{nanoda\_bin}, \texttt{palomar\_\allowbreak ready=true}). All \texttt{10/10} negative controls (\texttt{lean/neg/\allowbreak neg\_01.lean}--\texttt{neg\_10.lean}, 2 per pillar) fail kernel elaboration (\texttt{rc=1}), and an isolated temporary \texttt{T2-HN1} axiom-pollution test injecting \texttt{Classical.choice} exits \texttt{rc=1} on \texttt{\#guard\_msgs}.
+
+% ============================================================================
+\section{Hybrid Discovery, Exact-$\mathbb{Q}$ Verification \& 3-Way Parity}
+\label{sec:parity}
+% ============================================================================
+
+To eliminate both numerical SDP drift and autoformalization translation gaps ($\mathrm{SCI}=\infty$~\cite{bastounis2026translation}), \texttt{FlagSpecCert} separates untrusted float64 discovery from a zero-float exact-$\mathbb{Q}$ checker locked by 3-way golden parity (Fig.~\ref{fig:pipeline}).
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
+  % Stage 1: Untrusted Numerical Discovery
+  \draw[rounded corners=3pt,draw=GRSlate,fill=GRPill,line width=0.80pt]
+    (0.0,1.45) rectangle (3.65,3.52);
+  \node[align=center,text=GRInk] at (1.825,3.04) {\textbf{1. Untrusted Discovery}\\ \textbf{\texttt{Clarabel} / Lift / Sweep}};
+  \node[align=center,text=GRSlate] at (1.825,2.08) {Float64 dual Lov\'asz SDP\\Random $2$-lift signing search\\Spectral cut sweeps (\texttt{0 B} GPU)};
+
+  % Stage 2: Exact-Q Rationalization & LDL^T TCB
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.90pt]
+    (4.35,1.45) rectangle (8.10,3.52);
+  \node[align=center,text=GRInk] at (6.225,3.04) {\textbf{2. Exact-$\mathbb{Q}$ $LDL^\top$ TCB}\\ \textbf{\texttt{rat\_ldlt.py} + \texttt{verify.py}}};
+  \node[align=center,text=GRSlate] at (6.225,2.08) {Lock diag/non-edges $=1$\\256-bit input denom DoS cap\\Zero-float $LDL^\top$ + gauge BFS};
+
+  % Stage 3: Pure-Init Lean 4.37.0 + Z3
+  \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
+    (8.80,1.45) rectangle (12.50,3.52);
+  \node[align=center,text=GRInk] at (10.65,3.04) {\textbf{3. Lean 4.37.0 + \texttt{Z3}}\\ \textbf{\texttt{EmitGoldenVectors.lean}}};
+  \node[align=center,text=GRSlate] at (10.65,2.08) {188 pos. thms $\cdot$ 5/5 kernels\\40/40 \texttt{Z3} QF\_LIA/NIA/NRA\\Emits 46 canonical vectors};
+
+  % Stage 4: Law 5A1 Shim, Anchors & Red-Team
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
+    (13.10,1.45) rectangle (16.95,3.52);
+  \node[align=center,text=GRInk] at (15.025,3.04) {\textbf{4. Shim, CLI \& Audits}\\ \textbf{Suites A--D + Red-Team}};
+  \node[align=center,text=GRSlate] at (15.025,2.08) {NetworkX/SciPy/Tanner\\3 read-only live anchors\\12/12 blocked fail-closed};
+
+  % Connectors
+  \draw[->,line width=0.95pt,color=GRSlate] (3.65,2.48) -- (4.35,2.48);
+  \draw[<->,line width=0.95pt,color=GRBlueDeep] (8.10,2.48) -- (8.80,2.48);
+  \draw[->,line width=0.95pt,color=AGVioletInk] (12.50,2.48) -- (13.10,2.48);
+
+  % Golden Parity Bus
+  \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.70pt]
+    (4.35,0.34) rectangle (12.50,1.16);
+  \node[align=center,text=GRInk,font=\sffamily\scriptsize] at (8.425,0.75)
+    {\textbf{3-Way Bit-Exact Golden Parity (\texttt{46/46} Vectors $\cdot$ \texttt{100.0\%} $\cdot$ \texttt{0} Mismatches)}\\ \texttt{SHA-256 = 89b45119...85b4e8d} $\cdot$ Lean $\leftrightarrow$ Python/\texttt{Z3} $\leftrightarrow$ Live Oracle};
+  \draw[->,dashed,line width=0.75pt,color=GRGreen] (6.225,1.45) -- (6.225,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRBlueDeep] (10.65,1.45) -- (10.65,1.16);
+
+  % Untrusted quarantine pill
+  \draw[rounded corners=2.5pt,draw=GRSlate,fill=GRPill,line width=0.65pt]
+    (0.0,0.34) rectangle (3.65,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (1.825,0.75)
+    {Untrusted float64 proposals\\ \textbf{Zero float in TCB}};
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (1.825,1.45) -- (1.825,1.16);
+
+  % Red-team pill
+  \draw[rounded corners=2.5pt,draw=AGVioletInk,fill=GRPill,line width=0.70pt]
+    (13.10,0.34) rectangle (16.95,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (15.025,0.75)
+    {\texttt{ATK-01}--\texttt{ATK-12} + \texttt{BUG1}--\texttt{BUG5}\\ \textbf{12/12 Blocked (0 FN / 0 FP)}};
+  \draw[->,dashed,line width=0.75pt,color=AGVioletInk] (15.025,1.45) -- (15.025,1.16);
+
+  % Bottom Epistemic Wall Bar
+  \draw[rounded corners=2pt,draw=GRBorder,fill=GRBlueSoft,line width=0.55pt]
+    (0.0,-0.34) rectangle (16.95,0.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (8.475,-0.09)
+    {\textbf{Epistemic Walls:} Strictly \texttt{0~B} GPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) \textperiodcentered\ Sequential Lean (\texttt{concurrency=1}) \textperiodcentered\ Read-Only Channel-1 Audits (\texttt{0} External Writes)};
+\end{tikzpicture}}
+\caption{Hybrid untrusted-discovery to zero-float exact-$\mathbb{Q}$ $LDL^\top$ pipeline and 3-way semantic-fidelity lock of \texttt{FlagSpecCert v1.0.0}. \texttt{Clarabel} float64 solutions, random $2$-lift signings, and spectral cut sweeps are strictly quarantined outside the trusted computing base; every accepted bound is verified by exact rational arithmetic, \texttt{Z3}, and Pure-\texttt{Init} Lean~4.37.0.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{Bounded-Denominator Rationalization \& Input DoS Cap.}
+Given a float64 dual matrix $\tilde{M}$ from \texttt{Clarabel}, \texttt{lovasz\_theta.py} locks every diagonal and non-edge entry to exact $1$, rationalizes only free edge entries via bounded denominators ($\le 1{,}000$ for $n \ge 20$), lifts $\lambda_{\mathbb{Q}}$ slightly above $\lambda_{\max}(M_{\mathbb{Q}})$, and runs exact-$\mathbb{Q}$ $LDL^\top$ in \texttt{rat\_ldlt.py}. To block denial-of-service rational payloads (e.g., $1/2^{300}$), \texttt{rat\_ldlt.py} enforces a strict \texttt{256}-bit denominator cap on all input matrix entries while permitting Hadamard-bounded computed factor denominators up to $16\times$ that cap during Gaussian elimination. Any non-positive pivot immediately returns an explicit exact counterexample vector $x \in \mathbb{Q}^n$ with $x^\top M x < 0$.
+
+\paragraph{3-Way Golden Lock (\texttt{46/46}) \& \texttt{Z3} Suite (\texttt{40/40}).}
+Executing \texttt{EmitGoldenVectors.lean} deterministically writes \texttt{artifacts/golden\_vectors.json} (\texttt{SHA-256 = 89b45119\allowbreak 562fbf87\allowbreak 4d55392d\allowbreak 04ba57ce\allowbreak 7e5df826\allowbreak 47a71290\allowbreak 40a6d084\allowbreak f85b4e8d}) containing \texttt{46} canonical vectors spanning \texttt{FS1}--\texttt{FS5}. Running \texttt{flagspeccert verify-golden} verifies \textbf{46/46} (\textbf{100.0\%}) bit-exact parity across Lean, Python/\texttt{Z3}, and the live oracle, while \texttt{proofs/symbolic/\allowbreak verify\_flagspec\_z3.py} passes \textbf{40/40} exact-rational \texttt{QF\_LIA}/\texttt{QF\_NIA}/\texttt{QF\_NRA} checks (\texttt{FS1}: 10, \texttt{FS2}: 6, \texttt{FS3}: 7, \texttt{FS4}: 10, \texttt{FS5}: 7; \texttt{0} \texttt{unknown}) in under \texttt{0.5~s}.
+
+% ============================================================================
+\section{Benchmarks (Suites A--D) \& Read-Only Channel-1 Audits}
+\label{sec:bench}
+% ============================================================================
+
+All four suites execute strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{0~B} GPU) via \texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak suites.py} (\texttt{3,424.6~ms} total wall time in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}).
+
+\paragraph{Suite A (Flag Algebras \& Clebsch Blowups).}
+Exact rational verification passes Mantel ($p(K_2)\le 1/2$, slack $0$), $K_4$-free Tur\'an ($2/3$, 2-block PSD over 10 flags), Erd\H{o}s pentagon ($24/625$, 3-block exact $LDL^\top$ over 14 flags + $C_5$ blowup tightness), and Clebsch $\mathrm{Cl}[k]$ for $k \in \{1,2,3,4\}$ ($P(\mathrm{Cl}[k]) \in \{192, 6{,}144, 46{,}656, 196{,}608\}$, exact ratio $12/625$ for every $k$), alongside \texttt{46/46} parity and \texttt{40/40} \texttt{Z3}.
+
+\paragraph{Suite B (Clarabel-to-Exact-$\mathbb{Q}$ Lov\'asz-Theta) \& Suite C (Ramanujan Towers).}
+Table~\ref{tab:lovasz_bench} reports all \textbf{8/8} Suite~B Lov\'asz-Theta instances: every graph certifies on \textbf{attempt~1} with margin gap $\le 1.82 \times 10^{-4}$, and exact-$\mathbb{Q}$ $LDL^\top$ checking is \textbf{6.7$\times$ faster} than \texttt{Clarabel} discovery at $n=32$ (\texttt{201.9~ms} vs.\ \texttt{1,361.2~ms}). In Suite~C (\texttt{15.5~ms} total), exact integer $LDL^\top$ certifies $2$-level Ramanujan $2$-lift towers for $K_4$ ($4 \to 8 \to 16$, $|\mu_{\max}| = 2.778 < 2\sqrt{2}$), Petersen ($10 \to 20 \to 40$, $|\mu_{\max}| = 2.720 < 2\sqrt{2}$), and $K_6$ ($6 \to 12 \to 24$, $|\mu_{\max}| = 3.656 < 4$), confirms Hilbert-modular congruence conditions $p \equiv 1 \pmod{17}$ and mod-$2^k$ tower levels ($k \le 8$) for $p \in \{103, 137\}$, rejects the $K_4$ 2-disjoint-edge gauge trap via BFS switching canonicalization, and certifies 2D colorable octahedron Garland links ($\gamma=0 \Rightarrow \lambda_2 \le 0$; $\gamma=1/3 \Rightarrow \lambda_2 \le 1/2$).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Suite~B Hybrid \texttt{Clarabel} Float64 Discovery $\to$ Zero-Float Exact-$\mathbb{Q}$ $LDL^\top$ Lov\'asz-Theta Certification (\texttt{artifacts/phase1\_report.json}, \texttt{0~B} GPU). All \textbf{8/8} graphs certify on attempt~1 with strict integer ceiling $\alpha(G) \le \lfloor\lambda_{\mathbb{Q}}\rfloor$.}
+\label{tab:lovasz_bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\jdheadrow
+\textbf{Graph ($n$)} & \textbf{Float $\tilde{\lambda}$} & \textbf{Certified Exact $\lambda_{\mathbb{Q}}$} & \textbf{$\alpha \le \lfloor\lambda_{\mathbb{Q}}\rfloor$} & \textbf{Gap $\lambda_{\mathbb{Q}}{-}\tilde{\lambda}$} & \textbf{\texttt{Clarabel} (ms)} & \textbf{Exact $\mathbb{Q}$ (ms)} & \textbf{Factor Bits} \\
+\midrule
+$C_5$ (5) & 2.236068 & $22361/10000$ & 2 & $3.20{\times}10^{-5}$ & 61.78 & \textbf{0.86} & 82 \\
+Petersen (10) & 4.000000 & $4$ & 4 & $0.00$ & 1.39 & \textbf{1.37} & 3 \\
+Paley($13$) (13) & 3.605551 & $4507/1250$ & 3 & $4.87{\times}10^{-5}$ & 2.31 & \textbf{5.88} & 168 \\
+Clebsch (16) & 6.000000 & $6$ & 6 & $0.00$ & 19.93 & \textbf{3.84} & 4 \\
+$G(16, 1/2)$ (16) & 4.000000 & $40001/10000$ & 4 & $1.00{\times}10^{-4}$ & 9.09 & \textbf{8.85} & 711 \\
+Paley($17$) (17) & 4.123106 & $2577/625$ & 4 & $9.44{\times}10^{-5}$ & 4.98 & \textbf{9.69} & 207 \\
+$G(24, 1/2)$ (24) & 5.334877 & $1067/200$ & 5 & $1.23{\times}10^{-4}$ & 391.21 & \textbf{62.55} & 1,835 \\
+\textbf{$G(32, 1/2)$ (32)} & \textbf{6.340818} & \textbf{$6341/1000$} & \textbf{6} & \textbf{$1.82{\times}10^{-4}$} & 1,361.20 & \textbf{201.94} & 3,320 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Suite D (Read-Only Channel-1 Cross-Repo Audits, \texttt{0} External Writes).}
+Using the Law~\texttt{5A1} drop-in shim (\texttt{flagspeccert.shim}), Suite~D ingests live graphs strictly read-only from three sibling Constellation repositories (Table~\ref{tab:anchors}): (i) \texttt{qldpc-frontier}~\cite{endres2026qldpc} bivariate-bicycle CSS Tanner graphs (\texttt{BB72} $108$v, \texttt{BB144} Gross $216$v) confirm exact bipartite $\tau = 1$ (avoiding \texttt{BUG5a}) while non-bipartite 2-step check graphs yield exact $\tau$-Cheeger lower bounds $17/80$ and $73/324$; (ii) \texttt{dred-egglog}~\cite{endres2026dred} $24$-vertex modular e-graph (5 parsed rewrite rules) certifies $\tau=1$ and Lov\'asz-Theta $\alpha \le 12$ ($\lambda_{\mathbb{Q}} = 120001/10000$); and (iii) \texttt{spherical-codes-records}~\cite{endres2026spherical} $20$-vertex contact subgraphs of KKT-optimal $(D{=}21, N{=}66)$ and $(D{=}20, N{=}72)$ packings certify exact $\alpha \le 2$ ($\lambda_{\mathbb{Q}}=2$) and $\alpha \le 4$ ($\lambda_{\mathbb{Q}}=40001/10000$) alongside non-bipartite $\tau$-Cheeger bounds.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Suite~D Strictly Read-Only Channel-1 Cross-Repo Audits (\texttt{source\_mode="read\_only\_live\_anchor"}, \texttt{external\_writes=0}, \texttt{0~B} GPU).}
+\label{tab:anchors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrlll@{}}
+\toprule
+\jdheadrow
+\textbf{Anchor Repo} & \textbf{Live Graph Target} & \textbf{$|V|$} & \textbf{$|E|$} & \textbf{Bipartite / $\tau_{\mathbb{Q}}$} & \textbf{Exact Cut-Rayleigh / $\lambda_{\mathbb{Q}}$} & \textbf{Status} \\
+\midrule
+\texttt{qldpc-frontier} & \texttt{BB72} $H_X$ Tanner / 2-step & 108 / 36 & 216 / 216 & Yes ($1$) / No ($2501/5000$) & $\text{RHS}=1$ (sharp) / $17/80$ & \textbf{Verified} \\
+\texttt{qldpc-frontier} & \texttt{BB144} Gross Tanner / 2-step & 216 / 72 & 432 / 432 & Yes ($1$) / No ($1347/2500$) & $\text{RHS}=1$ (sharp) / $73/324$ & \textbf{Verified} \\
+\texttt{dred-egglog} & Modular e-graph (5 rules) & 24 & 27 & Yes ($1$) & $\text{RHS}=1$, $\lambda_{\mathbb{Q}}=120001/10000$ ($\alpha{\le}12$) & \textbf{Verified} \\
+\texttt{spherical-codes} & \texttt{sc\_d21\_N66\_ind20} (KKT) & 20 & 152 & No ($523/2500$) & $\lambda_{\mathbb{Q}}=2$ ($\alpha{\le}2$), $\text{RHS}=0.0390$ & \textbf{Verified} \\
+\texttt{spherical-codes} & \texttt{sc\_d20\_N72\_ind20} (KKT) & 20 & 139 & No ($2793/10000$) & $\lambda_{\mathbb{Q}}=40001/10000$ ($\alpha{\le}4$), $\text{RHS}=0.0670$ & \textbf{Verified} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Twelve-Attack Fail-Closed Adversarial Red-Team Matrix}
+\label{sec:redteam}
+% ============================================================================
+
+\texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak suites.py} and \texttt{tests/\allowbreak test\_\allowbreak adversarial.\allowbreak py} subject every pillar, solver boundary, and receipt digest to \texttt{12} adversarial attacks (\texttt{ATK-01}--\texttt{ATK-12}) paired with \texttt{8} valid positive controls. Table~\ref{tab:redteam} confirms \textbf{12/12} fail-closed rejections (\textbf{0} false negatives, \textbf{0} false positives). Every rejection returns a structured rational or combinatorial counterexample witness (negative pivot vector $x$ with $x^\top M x < 0$, explicit triangle triple $(u,v,w)$, non-edge index breach, or BFS switching-gauge class), ensuring zero silent float tolerances anywhere in the trusted verifier.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\columnwidth}
+\begin{jdcallout}{Scope Boundaries \& Honest Limitations}
+\begin{enumerate}[itemsep=0.6pt,topsep=0.4pt,parsep=0pt]
+  \item \textbf{Exact-$LDL^\top$ Bit-Growth Scaling (\texttt{FS3}/\texttt{FS4}):} Exact rational Gaussian elimination avoids all float error, with factor bit-lengths growing linearly in $n$ (\texttt{3,320} bits, \texttt{201.9~ms} on dense $G(32,1/2)$). Dense graphs beyond $n \approx 64$ benefit from chordal decomposition or multi-prime $LDL^\top$.
+  \item \textbf{Fixed-Size Flag Bases (\texttt{FS1}):} \texttt{FlagAlgebra.\allowbreak lean} certifies general rational flag-PSD decompositions over finite typed bases (Mantel, $K_4$-free Tur\'an, Erd\H{o}s $C_5$ $24/625$); large asymptotic SDP proofs require external rational-rounding export into \texttt{lean\_\allowbreak emitter.py}.
+  \item \textbf{Finite $2$-Lifts vs.\ Automorphic Theory (\texttt{FS4}):} \texttt{RamanujanLift.\allowbreak lean} certifies finite $2$-lifts via $4(d{-}1)I{-}A_s^2 = LDL^\top$ and checks Hilbert-modular congruences~\cite{kharlampovich2026ramanujan} ($p \equiv 1 \pmod{17}$, mod-$2^k$ levels) without formalizing automorphic forms in \texttt{Init}.
+  \item \textbf{Pure-Python Exact Checker:} Runtimes reflect strictly CPU-only (\texttt{0~B} GPU) Python~3.14 \texttt{Fraction} arithmetic + \texttt{Clarabel}; native GMP/FLINT backends are left for future releases.
+\end{enumerate}
+\end{jdcallout}
+\end{minipage}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.04}
+\caption{Adversarial Red-Team Matrix (\texttt{12/12} Blocked Fail-Closed, \texttt{8/8} Positive Controls Passed, \texttt{0} FN / \texttt{0} FP, \texttt{artifacts/phase1\_report.json}).}
+\label{tab:redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{ID} & \textbf{Adversarial Exploit Vector} & \textbf{Enforcing Gate / Diagnostic} & \textbf{Outcome} \\
+\midrule
+\texttt{ATK-01} & Mantel missing CS-PSD / broken norm ($p_2=7/8 \Rightarrow p(K_2)=7/12$, \texttt{BUG1a}) & \texttt{flag\_cs\_psd\_violated} (\texttt{FS1a}) & \textbf{Blocked} \\
+\texttt{ATK-02} & Indefinite Gram block with negative pivot $d_1 = -1/1000$ (\texttt{BUG1b}) & \texttt{ldlt\_negative\_pivot} (\texttt{FS1b}) & \textbf{Blocked} \\
+\texttt{ATK-03} & Forged local pentagon ceiling $1/60 < 12/625$ (\texttt{BUG2a}) & \texttt{clebsch\_counterexample\_refuted} (\texttt{FS2a}) & \textbf{Blocked} \\
+\texttt{ATK-04} & Non-triangle-free $K_5$ smuggled into local pentagon bound (\texttt{BUG2b}) & \texttt{triangle\_witness\_detected} $(0,1,2)$ (\texttt{FS2b}) & \textbf{Blocked} \\
+\texttt{ATK-05} & Dropped non-edge $M_{C_5}[0,2]=0$ faking $\lambda=9/5 < 2$ (\texttt{BUG3a}) & \texttt{lovasz\_nonedge\_constraint\_breach} (\texttt{FS3a}) & \textbf{Blocked} \\
+\texttt{ATK-06} & Float near-PSD mirage ($\lambda_{\min} = -10^{-9}$) \& asymmetry (\texttt{BUG3b}) & \texttt{exact\_rational\_ldlt\_or\_symmetry\_fail} (\texttt{FS3b}) & \textbf{Blocked} \\
+\texttt{ATK-07} & $K_4$ 2-disjoint-edge gauge trap ($\sim -A_{K_4}$, quad $-7 < 0$, \texttt{BUG4a}) & \texttt{ramanujan\_gauge\_trivial\_or\_psd\_fail} (\texttt{FS4a}) & \textbf{Blocked} \\
+\texttt{ATK-08} & $K_4$ all-$+1$ trivial disconnected lift (quad $-4 < 0$, \texttt{BUG4a}) & \texttt{ramanujan\_trivial\_lift\_disconnected} (\texttt{FS4a}) & \textbf{Blocked} \\
+\texttt{ATK-09} & Garland link violation ($\gamma = 3/5 \ge 1/2$) or non-colorable complex (\texttt{BUG4b}) & \texttt{garland\_colorability\_or\_gamma\_breach} (\texttt{FS4b}) & \textbf{Blocked} \\
+\texttt{ATK-10} & Bipartite $C_4$ naive $1{-}\lambda_2$ claim $\tau=3/4 < 1$ (\texttt{BUG5a}) & \texttt{bipartite\_tau\_underestimate} (\texttt{FS5a}) & \textbf{Blocked} \\
+\texttt{ATK-11} & Dropped $-\operatorname{vol}(S)/\operatorname{vol}(\overline{S})$ inflating $C_4$ RHS to $2$ (\texttt{BUG5b}) & \texttt{cheeger\_cut\_formula\_mismatch} (\texttt{FS5b}) & \textbf{Blocked} \\
+\texttt{ATK-12} & Tampered SHA-256 receipt \& $2^{301}$-bit denominator DoS payload & \texttt{sha256\_or\_denom\_cap\_breach} (\texttt{256}-bit cap) & \textbf{Blocked} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{Strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); Ryzen~7 9800X3D; sequential Lean \texttt{concurrency=1} audits.}
+  \jdreportrow{Lean~4.37.0 Tower}{\texttt{188} positive / \texttt{157} public Pure-\texttt{Init} theorems (\texttt{91} \texttt{VerifyAxioms}; \texttt{29} \texttt{Challenge}: \texttt{6} zero-ax, \texttt{13} \texttt{[propext]}, \texttt{1} \texttt{[Quot.sound]}, \texttt{9} \texttt{[propext,Quot.sound]}; \texttt{0} \texttt{Classical.choice}); \texttt{5/5} kernels; \texttt{10/10} neg (\texttt{rc=1}).}
+  \jdreportrow{3-Way Parity \& SMT}{\texttt{46/46} golden vectors (\texttt{100\%}, \texttt{SHA-256} locked); \texttt{40/40} \texttt{Z3} exact rational checks (\texttt{0} \texttt{unknown}); \texttt{25/25} \texttt{pytest}, \texttt{ruff}, \texttt{ty} green.}
+  \jdreportrow{Benchmarks \& Security}{\texttt{8/8} Suite~B Lov\'asz-Theta certified on attempt~1 (\texttt{6.7$\times$} faster exact check at $n{=}32$); \texttt{3/3} live read-only Channel-1 anchors (\texttt{0} writes); \texttt{12/12} red-team blocked (\texttt{0} FN/\texttt{0} FP).}
+\end{jdreportingcard}
+
+\natavail{Reproducibility}{{\sloppy All Pure-\texttt{Init} Lean~4.37.0 proofs, golden vectors, \texttt{Z3} checks, Suites~A--D benchmarks, and \texttt{12/12} red-team gates reproduce strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{concurrency=1}) via: \texttt{sha256sum -c SHA256SUMS.txt}, \texttt{cd lean \&\& lake build FlagSpecCert Challenge VerifyAxioms}, \texttt{lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean}, \texttt{lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean}, \texttt{uv sync --locked --extra dev}, \texttt{uv run --no-sync flagspeccert verify-golden}, \texttt{uv run --no-sync python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak flagspec\_\allowbreak z3.py}, \texttt{uv run --no-sync python bench/\allowbreak run\_\allowbreak all\_\allowbreak suites.py}, and \texttt{uv run --no-sync pytest -v \&\& uv run --no-sync ruff check . \&\& uv run --no-sync ty check}.\par}}
+
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, 5-kernel Palomar comparator metadata, cryptographic golden vectors, and sealed benchmark artifacts are archived at \url{https://github.com/inSeas0n/flagspeccert-frontier} (Zenodo archival Version and Concept DOIs minted with the \texttt{v1.0.0} release). Code (\texttt{src/}, \texttt{bench/}, \texttt{tests/}, \texttt{proofs/}) is licensed under MIT (\texttt{LICENSE}); formal Lean~4.37.0 proofs, golden vectors, and sealed benchmark data under CC0-1.0 (\texttt{LICENSE-DATA-CC0}); and this technical report and vector figures (\texttt{paper/}) under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
+
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all \texttt{188} positive Lean~4.37.0 theorems, \texttt{5/5} independent kernel audits, \texttt{10/10} failing negative controls, \texttt{40/40} \texttt{Z3} symbolic checks, \texttt{46/46} 3-way golden parity vectors, exact-$\mathbb{Q}$ $LDL^\top$ certificates, and sealed benchmark artifacts were independently machine-checked. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\scriptsize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\balance
+\end{document}

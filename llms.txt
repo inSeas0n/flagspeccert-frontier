@@ -4,7 +4,7 @@
 
 - **Author:** Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, `https://jordanendres.com`)
 - **Track:** Geometry / Packing-Codes (`github.com/inSeas0n/flagspeccert-frontier`)
-- **Licenses:** MIT (code), CC0-1.0 (Lean proofs, golden vectors, certificates)
+- **Licenses:** MIT (code), CC0-1.0 (Lean proofs, golden vectors, certificates), CC-BY-4.0 (6-page technical report `paper/main.pdf`)
 
 ## Five Verified Pillars (`FS1`–`FS5`)
 1. `FS1` (`FlagAlgebra.lean`, `flag_algebra.py`): Mantel CS-PSD (`<= 1/2`), `K4`-free Turan (`<= 2/3`), Erdos pentagon (`<= 24/625` 3-block exact LDL^T + C5 blowup).

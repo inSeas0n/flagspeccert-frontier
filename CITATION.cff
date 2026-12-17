@@ -14,6 +14,7 @@ repository-code: "https://github.com/inSeas0n/flagspeccert-frontier"
 license:
   - MIT
   - CC0-1.0
+  - CC-BY-4.0
 keywords:
   - flag-algebras
   - local-flag-algebras
