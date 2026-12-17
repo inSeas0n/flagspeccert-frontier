@@ -62,5 +62,29 @@
     "FlagSpecCert.CheegerTau.c4_cut_rayleigh_sharp",
     "FlagSpecCert.CheegerTau.verifyFlagSpecPipeline_sound",
     "FlagSpecCert.GoldenVectors.all_five_pillars_inhabited"
-  ]
+  ],
+  "comparator_hash": "3034f40646a8b33bb7b5ba02aad6f4f460127ffdc840b0a34a06d73a3abe5300",
+  "file_sha256": {
+    "lean/Challenge.lean": "cfa343792f9533c857e14832b206290e8338468cb8d2d172517fb1ad21178697",
+    "lean/FlagSpecCert.lean": "97ad4a50d254665c84ad43dcfa7b69cf97959ac5c0dc2da9c22e01298e1a6053",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "4ff95312e31eb447abb42b73fc99fee0ac181a01519172aa8935018098d82855",
+    "lean/lake-manifest.json": "98b4e2865852cbb5f70c561e6675bc977b0a00a691d273eb0d63f0bfa1b36e4e"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 29,
+    "note": "100% Pure-Init constructive Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice; axioms subset {propext, Quot.sound}); full NDJSON export of all 29 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repos flagspeccert-frontier --check-staging-meta --paranoid --palomar-ready --check-ux --pretty"
+  }
 }
