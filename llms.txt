@@ -1,0 +1,20 @@
+# FlagSpecCert v1.0.0 — LLM Reference
+
+> Pure-Init Lean 4.37.0 + Z3 + Clarabel-to-Exact-Q LDL^T certifier for Flag Algebras, Local Flag Densities & Clebsch Tightness, Lovasz-Theta Dual SDPs, Bilu-Linial Ramanujan 2-Lifts & Garland Links, and Second-Gap tau-Cheeger Bounds (0 B GPU).
+
+- **Author:** Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, `https://jordanendres.com`)
+- **Track:** Geometry / Packing-Codes (`github.com/inSeas0n/flagspeccert-frontier`)
+- **Licenses:** MIT (code), CC0-1.0 (Lean proofs, golden vectors, certificates)
+
+## Five Verified Pillars (`FS1`–`FS5`)
+1. `FS1` (`FlagAlgebra.lean`, `flag_algebra.py`): Mantel CS-PSD (`<= 1/2`), `K4`-free Turan (`<= 2/3`), Erdos pentagon (`<= 24/625` 3-block exact LDL^T + C5 blowup).
+2. `FS2` (`LocalFlag.lean`, `local_flag.py`): Fin-16 5-regular triangle-free Clebsch (`P(Cl)=192`), parametric `k`-blowup (`12/625 <= 2073/100000 < 1/40`), rooted local double-counting.
+3. `FS3` (`LovaszTheta.lean`, `lovasz_theta.py`): Clarabel float64 discovery -> bounded `Fraction` -> zero-float exact-Q `LDL^T` proving `alpha(G) <= lam` & weak duality (`C5`, Petersen, Clebsch, Paley `13,17`, `G(n,1/2)` `n<=32`).
+4. `FS4` (`RamanujanLift.lean`, `ramanujan_lift.py`): Bilu-Linial `H2` conjugation, exact `4(d-1)I - A_s^2 = LDL^T`, switching-gauge canonicalizer, `K4`/Petersen/`K6` 2-lifts, Hilbert-modular mod-2^n, Garland links (`0 <= gamma < 1/2`).
+5. `FS5` (`CheegerTau.lean`, `cheeger_tau.py`): Exact `tau = max(1-lam_2, lam_n-1)`, bipartite `tau=1`, cleared-denom Thm 1 cut-Rayleigh (`C4` sharp `= 1`), `verifyFlagSpecPipeline`.
+
+## Verification Entry Points
+- Lean 4.37.0 (sequential): `lake build`, `lean/VerifyAxioms.lean` (`<= {propext, Quot.sound}`, 0 `Classical.choice`), `lean/Challenge.lean`, `lean/EmitGoldenVectors.lean`, `lean/neg/neg_01..10.lean` (`10/10` rc=1).
+- Z3 (`40/40`): `uv run python proofs/symbolic/verify_flagspec_z3.py`
+- Benchmarks + 12/12 Red-Team: `uv run python bench/run_all_suites.py` -> `artifacts/phase1_report.json`
+- CLI & Shim: `flagspeccert {verify-golden,certify-lovasz,certify-lift,certify-cheeger,audit-anchors}`; `flagspeccert.shim.{ingest_graph,audit_graph}`

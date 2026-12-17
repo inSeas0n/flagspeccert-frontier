@@ -1,0 +1,12 @@
+name = "flagspeccert"
+version = "1.0.0"
+defaultTargets = ["FlagSpecCert", "Challenge", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "FlagSpecCert"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,40 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "FlagSpecCert",
+  "version": "1.0.0",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "description": "Proof-Carrying Flag Algebras, Local Flag Densities, Lovasz-Theta Dual SDPs, Ramanujan 2-Lift Towers & Second-Gap Cheeger Spectral Certifier (Pure-Init Lean 4.37.0 + Z3 + Clarabel-to-Exact-Q LDL^T, strictly 0 B GPU).",
+  "codeRepository": "https://github.com/inSeas0n/flagspeccert-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "flag-algebras",
+    "local-flag-algebras",
+    "clebsch-graph",
+    "lovasz-theta",
+    "ramanujan-graphs",
+    "bilu-linial-2-lifts",
+    "cheeger-inequality",
+    "formal-verification",
+    "lean4",
+    "z3"
+  ]
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-labelledby="title desc">
+  <title id="title">FlagSpecCert v1.0.0 — Proof-Carrying Flag Algebras &amp; Spectral Graph Certifier</title>
+  <desc id="desc">Pure-Init Lean 4.37.0 proof tower with 188 theorems across 5 pillars, 5/5 Palomar kernels, 46/46 3-way parity, 40/40 Z3 checks, 12/12 red-team defenses, and 0 B GPU.</desc>
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="896" height="408" rx="20" fill="url(#bgDark)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="2" y="2" width="896" height="6" rx="3" fill="url(#accentBar)"/>
+
+  <!-- Header -->
+  <text x="36" y="48" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#58A6FF" letter-spacing="0.8">GEOMETRY / PACKING-CODES · ZERO-FLOAT EXACT-Q TCB · 0 B GPU</text>
+  <text x="36" y="88" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="32" font-weight="700" fill="#F0F6FC">FlagSpecCert v1.0.0</text>
+  <text x="36" y="116" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="400" fill="#9DA7B3">Flag Algebras · Local Clebsch Tightness · Lovasz-Theta Dual SDPs · Ramanujan 2-Lifts · tau-Cheeger</text>
+
+  <!-- 2x2 KPI Grid -->
+  <!-- Card 1 -->
+  <rect x="36" y="140" width="404" height="106" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="36" y="140" width="6" height="106" rx="3" fill="#58A6FF"/>
+  <text x="58" y="170" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#8B949E">PURE-INIT LEAN 4.37.0 + PALOMAR</text>
+  <text x="58" y="206" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="26" font-weight="700" fill="#F0F6FC">188 Theorems · 5/5 Kernels</text>
+  <text x="58" y="232" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14.5" fill="#C9D1D9">0 Mathlib · 0 Classical.choice · 0 sorryAx</text>
+
+  <!-- Card 2 -->
+  <rect x="460" y="140" width="404" height="106" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="460" y="140" width="6" height="106" rx="3" fill="#3FB950"/>
+  <text x="482" y="170" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#8B949E">3-WAY SEMANTIC-FIDELITY PARITY</text>
+  <text x="482" y="206" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="26" font-weight="700" fill="#F0F6FC">46/46 Vectors · 40/40 Z3</text>
+  <text x="482" y="232" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14.5" fill="#C9D1D9">100.0% Lean ↔ Python/Z3 ↔ Live Oracle</text>
+
+  <!-- Card 3 -->
+  <rect x="36" y="262" width="404" height="106" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="36" y="262" width="6" height="106" rx="3" fill="#BC8CFF"/>
+  <text x="58" y="292" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#8B949E">CLARABEL → EXACT-Q LDL^T + LIFTS</text>
+  <text x="58" y="328" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="26" font-weight="700" fill="#F0F6FC">5 Pillars · 3 Read-Only Audits</text>
+  <text x="58" y="354" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14.5" fill="#C9D1D9">C5 24/625 · Cl 12/625 · θ(C5)≤9/4 · K4 · C4</text>
+
+  <!-- Card 4 -->
+  <rect x="460" y="262" width="404" height="106" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="460" y="262" width="6" height="106" rx="3" fill="#F85149"/>
+  <text x="482" y="292" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="600" fill="#8B949E">FAIL-CLOSED ADVERSARIAL DEFENSE</text>
+  <text x="482" y="328" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="26" font-weight="700" fill="#F0F6FC">12/12 Blocked · 10/10 Neg</text>
+  <text x="482" y="354" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14.5" fill="#C9D1D9">0 FN / 0 FP · Kernel-refuted BUG1a–BUG5b</text>
+
+  <!-- Footer -->
+  <text x="36" y="394" font-family="'Google Sans Flex','Segoe UI',system-ui,sans-serif" font-size="14" fill="#8B949E">Jordan D. Endres · ORCID 0009-0007-1081-324X · MIT (code) / CC0-1.0 (proofs &amp; vectors)</text>
+</svg>

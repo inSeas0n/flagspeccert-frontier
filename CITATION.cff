@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use FlagSpecCert or its Pure-Init Lean 4.37.0 proofs, golden vectors, or certificates, please cite this work."
+title: "FlagSpecCert: Proof-Carrying Flag Algebras, Local Flag Densities, Lovasz-Theta Dual SDPs, Ramanujan 2-Lift Towers & Second-Gap Cheeger Spectral Certifier"
+version: "1.0.0"
+date-released: "2026-12-17"
+type: software
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/flagspeccert-frontier"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - flag-algebras
+  - local-flag-algebras
+  - clebsch-graph
+  - lovasz-theta
+  - ramanujan-graphs
+  - bilu-linial-2-lifts
+  - cheeger-inequality
+  - formal-verification
+  - lean4
+  - z3

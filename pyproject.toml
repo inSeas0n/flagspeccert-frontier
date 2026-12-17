@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flagspeccert"
+version = "1.0.0"
+description = "Proof-Carrying Flag Algebras, Local Flag Densities, Lovasz-Theta Dual SDPs, Ramanujan 2-Lift Towers & Second-Gap tau-Cheeger Spectral Certifier (Pure-Init Lean 4.37.0 + Z3 + Clarabel-to-Exact-Q, 0 B GPU)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" }
+]
+keywords = [
+  "flag-algebras",
+  "local-flag-algebras",
+  "lovasz-theta",
+  "ramanujan-graphs",
+  "cheeger-inequality",
+  "formal-verification",
+  "lean4",
+  "z3",
+  "sdp-certification",
+  "exact-rational-ldlt",
+]
+dependencies = [
+  "clarabel>=0.9.0",
+  "numpy>=2.0.0",
+  "scipy>=1.14.0",
+  "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.11.0",
+  "ty>=0.0.1a1",
+]
+
+[project.scripts]
+flagspeccert = "flagspeccert.cli:main"
+
+[project.urls]
+Homepage = "https://jordanendres.com"
+Repository = "https://github.com/inSeas0n/flagspeccert-frontier"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flagspeccert"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ty.environment]
+python-version = "3.12"

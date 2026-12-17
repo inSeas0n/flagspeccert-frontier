@@ -1,0 +1,55 @@
+name: FlagSpecCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      PYTHONUTF8: "1"
+      ELAN_NO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies
+        run: uv sync --extra dev
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Sequential Pure-Init Lean 4.37.0 Build, Axioms, Challenge & Golden Vectors
+        run: |
+          cd lean
+          lake build FlagSpecCert Challenge VerifyAxioms -- -D warningAsError=true -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+
+      - name: Verify 10/10 Genuine Kernel-Refuted Negative Controls
+        run: |
+          cd lean
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "ERROR: $f unexpectedly succeeded!"
+              exit 1
+            fi
+          done
+
+      - name: Run Z3 Symbolic Suite, Benchmarks, Pytest, Ruff & Ty
+        run: |
+          uv run python proofs/symbolic/verify_flagspec_z3.py
+          uv run python bench/run_all_suites.py
+          uv run pytest -v
+          uv run ruff check .
+          uv run ty check

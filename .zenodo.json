@@ -1,0 +1,39 @@
+{
+  "title": "FlagSpecCert: Proof-Carrying Flag Algebras, Local Flag Densities, Lovasz-Theta Dual SDPs, Ramanujan 2-Lift Towers & Second-Gap Cheeger Spectral Certifier",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "license": "MIT",
+  "access_right": "open",
+  "description": "Proof-Carrying Flag Algebras, Local Flag Densities & Clebsch Tightness, Exact Rational Lovasz-Theta Dual SDPs, Bilu-Linial Ramanujan 2-Lift Towers & Simplicial Link Expansion, and Second-Gap tau-Cheeger Spectral Bounds (Pure-Init Lean 4.37.0 + Z3 + Clarabel-to-Exact-Q LDL^T, strictly 0 B GPU). Unifies a 10-module Pure-Init Lean 4.37.0 proof tower (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide, axioms <= {propext, Quot.sound}), Day-0 Palomar 5-kernel verification (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron), 10/10 failing negative controls, Z3 QF_LIA/QF_NIA/QF_NRA verification, 100% 3-way bit-exact semantic-fidelity parity, strictly read-only Channel-1 audits, and 12/12 fail-closed adversarial red-team defenses. Hybrid licensing: MIT (code), CC0-1.0 (Lean proofs, golden vectors, and certificates). Developed by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh (independently machine-verified). Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "flag-algebras",
+    "local-flag-algebras",
+    "clebsch-graph",
+    "lovasz-theta",
+    "ramanujan-graphs",
+    "bilu-linial-2-lifts",
+    "cheeger-inequality",
+    "formal-verification",
+    "lean4",
+    "z3"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/flagspeccert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
