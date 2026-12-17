@@ -4,6 +4,7 @@
 
 - **Author:** Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, `https://jordanendres.com`)
 - **Track:** Geometry / Packing-Codes (`github.com/inSeas0n/flagspeccert-frontier`)
+- **Zenodo DOIs:** Version `10.5281/zenodo.25338354` | Concept `10.5281/zenodo.25338353`
 - **Licenses:** MIT (code), CC0-1.0 (Lean proofs, golden vectors, certificates), CC-BY-4.0 (6-page technical report `paper/main.pdf`)
 
 ## Five Verified Pillars (`FS1`–`FS5`)

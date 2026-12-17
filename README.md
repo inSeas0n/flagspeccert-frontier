@@ -11,6 +11,7 @@
   <a href="formalization.yaml"><img alt="Palomar 5/5 Kernels" src="https://img.shields.io/badge/Palomar-5%2F5%20Kernels-00A859?style=flat-square" /></a>
   <a href="proofs/symbolic/verify_flagspec_z3.py"><img alt="Z3 40/40 Checks" src="https://img.shields.io/badge/Z3-40%2F40%20Exact-7C3AED?style=flat-square" /></a>
   <a href="LICENSE"><img alt="License MIT + CC0-1.0 + CC-BY-4.0" src="https://img.shields.io/badge/License-MIT%20%2B%20CC0--1.0%20%2B%20CC--BY--4.0-34A853?style=flat-square" /></a>
+  <a href="https://doi.org/10.5281/zenodo.25338354"><img alt="Zenodo DOI 10.5281/zenodo.25338354" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25338354-1A73E8?style=flat-square" /></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img alt="ORCID 0009-0007-1081-324X" src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-5F6368?style=flat-square" /></a>
 </p>
 
@@ -73,7 +74,7 @@ uv run flagspeccert certify-cheeger c4
 
 ## Attribution, Licensing & Disclaimers
 
-- **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · [ORCID 0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X) · `jdendres93@gmail.com`).
+- **Author & Archival DOI:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · [ORCID 0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X) · Zenodo [`10.5281/zenodo.25338354`](https://doi.org/10.5281/zenodo.25338354), Concept [`10.5281/zenodo.25338353`](https://doi.org/10.5281/zenodo.25338353) · `jdendres93@gmail.com`).
 - **Licensing:** Code is released under the [MIT License](LICENSE); Lean proofs, golden vectors, and certificates are dedicated to the public domain under [CC0-1.0](LICENSE-DATA-CC0); the technical report and figures (`paper/`) are licensed under [CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0).
 - **AI Assistance & Non-Affiliation:** Developed by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all proofs, symbolic checks, and runtime certificates are independently machine-verified. Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
 

@@ -3,6 +3,14 @@ message: "If you use FlagSpecCert or its Pure-Init Lean 4.37.0 proofs, golden ve
 title: "FlagSpecCert: Proof-Carrying Flag Algebras, Local Flag Densities, Lovasz-Theta Dual SDPs, Ramanujan 2-Lift Towers & Second-Gap Cheeger Spectral Certifier"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25338354"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25338354"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25338353"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: "Endres"
